@@ -1,0 +1,9 @@
+.student-onboarding { display: grid; gap: 10px; }
+.student-onboarding label { margin: 4px 0 0; color: var(--uv-muted); font-size: 12px; font-weight: 700; }
+.student-onboarding input, .student-onboarding select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--uv-border-strong); border-radius: 9px; color: var(--uv-white); background: var(--uv-input); outline: none; }
+.student-onboarding input:focus, .student-onboarding select:focus { border-color: var(--uv-cyan); box-shadow: 0 0 0 3px rgba(155,231,232,.18); }
+.student-onboarding select option { color: #fff; background: var(--uv-surface-2); }
+.onboarding-heading { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 10px; }
+.onboarding-heading .success-icon { width: 34px; height: 34px; margin: 0; flex: 0 0 auto; }
+.onboarding-heading strong { display: block; color: var(--uv-white); font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+.onboarding-heading p { margin: 5px 0 0; color: var(--uv-muted); font-size: 12px; line-height: 1.45; }

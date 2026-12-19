@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>UniVerse Project Presentation Guide</title>
+<style>
+@page{size:A4;margin:18mm}body{font-family:Arial,sans-serif;color:#17203d;line-height:1.45;margin:0}h1{font-size:32px;color:#11152c;margin-bottom:6px}h2{color:#253a78;border-bottom:2px solid #c6f655;padding-bottom:5px;margin-top:28px}h3{color:#354b91}p,li{font-size:11px}code{background:#eef1fa;padding:2px 5px;border-radius:4px;color:#26356e}pre{background:#11152c;color:#dff8ff;padding:12px;border-radius:8px;font-size:10px;white-space:pre-wrap}.cover{background:#11152c;color:#fff;padding:32px;border-radius:14px;margin-bottom:25px}.cover h1{color:#fff}.tag{color:#c6f655;font-weight:bold;letter-spacing:2px;font-size:11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{border:1px solid #d9def0;border-radius:9px;padding:12px;background:#f8faff}.note{background:#eefcf0;border-left:4px solid #72bb68;padding:9px}.warn{background:#fff5e8;border-left:4px solid #e7a84b;padding:9px}.small{font-size:10px;color:#637096}table{width:100%;border-collapse:collapse;font-size:10px}th,td{border:1px solid #d9def0;padding:7px;text-align:left}th{background:#eaf0ff}.page-break{page-break-before:always}.check{color:#28784b}
+</style></head><body>
+<section class="cover"><div class="tag">UNIVERSE CAMPUS MANAGEMENT</div><h1>Project Presentation Guide</h1><p>Everything needed to understand, run, demonstrate, and present UniVerse — “Where campus meets convenience.”</p><p class="small">Prepared for project presentation · December 2026</p></section>
+
+<h2>1. Project Overview</h2>
+<p><b>UniVerse</b> is a campus management platform for students, faculty, and administrators. It combines academic records, branch-specific courses, attendance, schedules, assignments, course materials, faculty advising, appointments, placements, library resources, fees, and analytics in one responsive interface.</p>
+<div class="grid"><div class="card"><h3>Student value</h3><p>Students see only the courses, professors, materials, assignments, schedules, attendance, grades, fees, and opportunities connected to their study branch.</p></div><div class="card"><h3>Faculty value</h3><p>Faculty manage branch students, mark attendance, create schedules, publish assignments, review submissions, grade work, send feedback, and view appointments.</p></div><div class="card"><h3>Admin value</h3><p>Administrators create students, teachers, and courses. New records are written to MySQL and immediately become available through branch-based dashboards.</p></div><div class="card"><h3>Design goal</h3><p>A Gen-Z, professional cool-color interface using midnight navy, indigo surfaces, ice-cyan accents, and electric lime actions.</p></div></div>
+
+<h2>2. Technology Stack</h2><ul><li><b>Frontend:</b> React, TypeScript, Vite.</li><li><b>Backend:</b> Node.js HTTP server using ES modules.</li><li><b>Database:</b> MySQL through <code>mysql2/promise</code>.</li><li><b>Authentication:</b> email login, Google Identity Services, and role-based admin/teacher/student access.</li><li><b>Styling:</b> CSS variables and responsive component styles in <code>frontend/src/universe-features.css</code> and related style files.</li><li><b>Development proxy:</b> Vite forwards <code>/api</code> requests to <code>http://localhost:3001</code>.</li></ul>
+
+<h2>3. Folder Structure</h2><pre>campus manage/
+├── frontend/
+│   ├── src/App.tsx                 # Login, Google login, onboarding
+│   ├── src/UniverseWorkspace.tsx   # Active authenticated workspace
+│   ├── src/CollapsibleDashboard.tsx# Older unused dashboard component
+│   ├── src/styles.css              # Base and login styles
+│   └── src/universe-features.css   # Active workspace theme/components
+├── backend/
+│   ├── server.mjs                  # API server and SQL queries
+│   └── db/                         # Database migrations and seed scripts
+├── .env                            # Local credentials; do not commit
+├── .env.example                    # Environment variable template
+└── package.json</pre>
+
+<h2>4. How to Run the Project</h2><pre>npm install
+npm run api
+npm run dev</pre><p>Open <code>http://localhost:5173</code>. The API health endpoint is <code>http://localhost:3001/api/health</code>.</p><div class="note"><b>Important:</b> Keep both terminals running. MySQL must also be running, and the root <code>.env</code> file must contain the database and Google values.</div>
+
+<h2>5. Environment Variables</h2><pre>API_PORT=3001
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=campus_db
+GOOGLE_CLIENT_ID=your_google_client_id
+VITE_GOOGLE_CLIENT_ID=your_google_client_id</pre><p>Never commit real secrets. Restart both Vite and the API after changing <code>.env</code>.</p>
+
+<h2>6. Database and Branch Model</h2><p>The main academic relationship is:</p><pre>department → course → course_section → enrollment → student records
+                         ↓
+                    instructor assignment</pre><p>Seven branches are represented: Humanities & Social Sciences, Natural & Applied Sciences, Fine & Performing Arts, Commerce & Business Studies, Computational & Mathematical Sciences, Engineering & Technology, and Medical & Health Sciences.</p><p>Course examples include <code>COMM201</code> Financial Accounting & Taxation, <code>ENG201</code> Thermodynamics & Mechanics of Solids, <code>HUM201</code> Modern Indian History & Society, and <code>MED201</code> Human Anatomy & Physiology.</p>
+
+<h2>7. Authentication and Roles</h2><table><tr><th>Role</th><th>Login</th><th>Main capabilities</th></tr><tr><td>Student</td><td>Email/password form or Google</td><td>Courses, materials, schedule, assignments, attendance, grades, fees, advising, placements, library, analytics</td></tr><tr><td>Teacher</td><td>Teacher email</td><td>Branch courses, materials, rosters, attendance, schedule, assignments, reviews, feedback, appointments</td></tr><tr><td>Admin</td><td><code>admin@universe.edu</code></td><td>Create students, teachers, and branch courses</td></tr></table><div class="warn"><b>Demo admin note:</b> The seeded demo password is <code>demo-admin-password</code>. Current login validation is email-based; add proper password hashing/session or JWT validation before production use.</div>
+
+<h2>8. Student Workflow Demonstration</h2><ol><li>Log in as a student or use Google.</li><li>Show the greeting and branch-specific metric cards.</li><li>Open <b>Courses</b> to show subjects and materials from the student’s branch.</li><li>Open <b>Class schedule</b> to show enrolled course times and rooms.</li><li>Open <b>Assignments</b> to show pending/submitted/graded work and feedback.</li><li>Open <b>Attendance & analytics</b> to show course attendance percentages and GPA.</li><li>Open <b>Faculty & advising</b> and request an appointment.</li><li>Show placements, library/study rooms, fees, and announcements.</li></ol>
+
+<h2>9. Faculty Workflow Demonstration</h2><ol><li>Log in using a teacher account.</li><li>Show the faculty overview: students managed, syllabus completion, and review workload.</li><li>Open <b>Courses & materials</b> to show branch-linked resources.</li><li>Open <b>Mark attendance</b>; choose the date, select Present/Late/Absent/Excused, and save.</li><li>Open <b>Create schedule</b>; set a lecture time and room, then save. The lecture is persisted in <code>course_sections</code>.</li><li>Open <b>Review assignments</b>; enter a score and feedback. Feedback is stored with the student email.</li><li>Open <b>Faculty profile</b> to view student appointment requests.</li></ol>
+
+<h2>10. Admin Workflow Demonstration</h2><ol><li>Select the Admin role and log in with <code>admin@universe.edu</code>.</li><li>Use <b>Create student</b> to enter name, email, branch, and enrollment year. The student is inserted into <code>students</code> and enrolled in branch sections.</li><li>Use <b>Create teacher</b> to create an instructor in a selected department. The record is inserted into <code>instructors</code>.</li><li>Use <b>Add course</b> to create a course, credits, room, and branch. The course and its section are inserted into <code>courses</code> and <code>course_sections</code>.</li><li>Log in as the created student or teacher to show the new branch data.</li></ol>
+
+<h2>11. Important API Routes</h2><table><tr><th>Route</th><th>Purpose</th></tr><tr><td><code>POST /api/auth/login</code></td><td>Student, teacher, or admin email login</td></tr><tr><td><code>POST /api/auth/google</code></td><td>Google credential verification</td></tr><tr><td><code>GET /api/dashboard?role=student&id=...</code></td><td>Student branch data and academic records</td></tr><tr><td><code>GET /api/dashboard?role=teacher&id=...</code></td><td>Faculty courses, materials, roster, reviews, appointments</td></tr><tr><td><code>POST /api/admin/students</code></td><td>Create and enroll a student</td></tr><tr><td><code>POST /api/admin/teachers</code></td><td>Create a teacher</td></tr><tr><td><code>POST /api/admin/courses</code></td><td>Create a branch course and section</td></tr><tr><td><code>POST /api/teacher/attendance</code></td><td>Save branch student attendance</td></tr><tr><td><code>POST /api/teacher/schedule</code></td><td>Save lecture schedule and room</td></tr><tr><td><code>POST /api/teacher/assignments</code></td><td>Create assignment and student submissions</td></tr><tr><td><code>POST /api/teacher/assignment-feedback</code></td><td>Grade and store feedback</td></tr><tr><td><code>POST /api/appointments</code></td><td>Student appointment request</td></tr></table>
+
+<h2>12. Database Tables Added for Features</h2><ul><li><code>course_materials</code> — branch course resources.</li><li><code>assignments</code> — teacher-created work.</li><li><code>assignment_submissions</code> — student submission status and scores.</li><li><code>assignment_feedback</code> — teacher feedback and recipient email.</li><li><code>appointments</code> — student/faculty meeting requests.</li><li><code>admins</code> — administrator accounts.</li></ul>
+
+<h2>13. Presentation Talking Points</h2><ul><li>“UniVerse solves fragmentation by connecting academic and campus services in one workspace.”</li><li>“The most important design decision is branch-based data isolation: a Commerce student never receives Medical or Engineering courses.”</li><li>“The same backend data powers both student and faculty screens.”</li><li>“Teachers can act on real database records instead of seeing static demo cards.”</li><li>“Administrators can extend the system without editing seed data manually.”</li></ul>
+
+<h2>14. Known Production Improvements</h2><ul><li>Replace email-only demo login with secure password hashing and JWT/session authentication.</li><li>Protect admin and teacher mutation routes with authenticated role checks.</li><li>Configure real SMTP/email delivery for feedback messages.</li><li>Move remote image URLs to local or approved CDN assets if offline deployment is required.</li><li>Add automated tests for all mutation routes and database migrations.</li></ul>
+
+<h2>15. Final Demo Checklist</h2><ul><li class="check">□ MySQL is running.</li><li class="check">□ <code>.env</code> is present.</li><li class="check">□ <code>npm run api</code> is running.</li><li class="check">□ <code>npm run dev</code> is running.</li><li class="check">□ Open <code>http://localhost:5173</code>.</li><li class="check">□ Demonstrate one student, one teacher, and one admin flow.</li><li class="check">□ Mention that branch data is database-driven.</li></ul>
+</body></html>

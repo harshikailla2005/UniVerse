@@ -1,0 +1,25 @@
+{
+  "name": "universe-campus-management",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config frontend/vite.config.ts",
+    "api": "node --env-file=.env backend/server.mjs",
+    "build": "node node_modules/typescript/bin/tsc -p frontend/tsconfig.json && node node_modules/vite/bin/vite.js build --config frontend/vite.config.ts",
+    "preview": "node node_modules/vite/bin/vite.js preview --config frontend/vite.config.ts"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "google-auth-library": "^11.4.1",
+    "mysql2": "^3.26.6",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  }
+}
